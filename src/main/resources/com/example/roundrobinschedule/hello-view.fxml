@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="604.0" prefWidth="802.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.roundrobinschedule.Controller">
+   <children>
+      <SplitPane dividerPositions="0.27763773856679863" layoutX="111.0" layoutY="79.0" orientation="VERTICAL" prefHeight="557.0" prefWidth="757.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <items>
+            <HBox alignment="CENTER" prefHeight="184.0" prefWidth="756.0" spacing="10.0">
+               <children>
+                  <VBox alignment="CENTER" prefHeight="164.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label fx:id="numberOfProcessLabel" text="Enter number of process:">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="numberOfProcessTF" prefHeight="26.0" prefWidth="142.0" />
+                        <Button fx:id="numberOfProcessBTN" mnemonicParsing="false" onAction="#numberOfProcessBTNOnClick" style="-fx-color: #0D6EFD;" text="confirm" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="151.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label fx:id="arrivalTimeofProcessLabel" text="Enter arrival time of process:">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="arrivalTimeOfProcessTF" prefHeight="26.0" prefWidth="179.0" />
+                        <Button fx:id="arrivalTimeOfProcessBTN" disable="true" mnemonicParsing="false" onAction="#arrivalTimeOfProcessBTNOnClick" style="-fx-color: #0D6EFD;" text="confirm" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="164.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label fx:id="burstTimeofProcessLabel" prefHeight="18.0" prefWidth="174.0" text="Enter burst time of processes:">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="burstTimeOfProcessTF" />
+                        <Button fx:id="burstTimeOfProcessBTN" disable="true" mnemonicParsing="false" onAction="#BurstTimeOfProcessBtnOnClick" style="-fx-color: #0D6EFD;" text="confirm" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" layoutX="232.0" layoutY="10.0" prefHeight="164.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label fx:id="timeQuantumLabel" text="Enter time quantum:">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="timeQuantumTF" prefWidth="162.0" />
+                        <Button fx:id="timeQuantumBTN" disable="true" mnemonicParsing="false" onAction="#timeQuantumBTNOnClick" style="-fx-color: #0D6EFD;" text="confirm" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </HBox>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <SplitPane dividerPositions="0.4117100371747212" layoutX="238.0" layoutY="47.0" orientation="VERTICAL" prefHeight="391.2" prefWidth="756.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <items>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="166.0" prefWidth="754.0">
+                           <children>
+                              <TableView fx:id="table" layoutX="251.0" layoutY="14.0" prefHeight="245.6" prefWidth="754.4" style="-fx-background-color: #EEEE;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                <columns>
+                                  <TableColumn fx:id="pIdCol" prefWidth="75.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="PID" />
+                                    <TableColumn fx:id="responseTimeCol" prefWidth="75.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="Response Time" />
+                                  <TableColumn fx:id="BTCol" prefWidth="75.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="Burst Time" />
+                                    <TableColumn fx:id="TaTCol" prefWidth="75.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="Turnaround Time" />
+                                    <TableColumn fx:id="waitingTimeCol" prefWidth="75.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="Waiting Time" />
+                                </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="174.0" prefWidth="794.0">
+                           <children>
+                              <SplitPane dividerPositions="0.5" layoutX="222.0" layoutY="23.0" prefHeight="223.2" prefWidth="799.2" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                <items>
+                                    <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0">
+                                       <children>
+                                          <Label fx:id="aTaTLabel" text=" ">
+                                             <font>
+                                                <Font name="System Bold" size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="aWTLabel" layoutX="84.0" layoutY="122.0" text=" ">
+                                             <font>
+                                                <Font name="System Bold" size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="aRTLabel" layoutX="84.0" layoutY="135.0" text=" ">
+                                             <font>
+                                                <Font name="System Bold" size="16.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets left="15.0" top="50.0" />
+                                       </padding>
+                                    </VBox>
+                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+                                       <children>
+                                          <VBox alignment="CENTER" layoutX="141.0" prefHeight="248.8" prefWidth="396.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                             <children>
+                                                <Button fx:id="ganttChartBTN" mnemonicParsing="false" onAction="#ganttChartBTNOnClick" style="-fx-color: #0D6EFD;" text="display gantt chart">
+                                                   <font>
+                                                      <Font name="System Bold" size="12.0" />
+                                                   </font>
+                                                </Button>
+                                             </children>
+                                          </VBox>
+                                       </children></AnchorPane>
+                                </items>
+                              </SplitPane>
+                           </children></AnchorPane>
+                    </items>
+                  </SplitPane>
+               </children></AnchorPane>
+        </items>
+      </SplitPane>
+   </children>
+</AnchorPane>
